@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Mobile responsive fix */
+  @media (max-width: 640px) {
+    body {
+      touch-action: manipulation;
+    }
+
+    .fixed {
+      max-width: 100vw;
+    }
+  }
+}
+
+/* Vlogger Pro Aurora CSS Vars */
+:root {
+  --primary: #6366f1;
+  --primary-dark: #3730a3;
+  --accent: #10b981;
+  --accent-dark: #059669;
+  --secondary: #a855f7;
+  --secondary-dark: #9333ea;
+  --gold: #f59e0b;
+  --aurora: linear-gradient(135deg, var(--primary) 0%, var(--accent) 25%, var(--secondary) 50%, var(--gold) 75%, var(--primary) 100%);
+  --story-ring: conic-gradient(from 0deg at 50% 50%, var(--accent), var(--secondary), var(--gold), var(--accent));
+  --navbar-grad: linear-gradient(to right, var(--primary), #312e81);
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+}
+
+.dark {
+  --primary: #93c5fd;
+  --primary-dark: #60a5fa;
+  --accent: #34d399;
+  --accent-dark: #10b981;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply text-[var(--text-primary)] antialiased bg-gray-50 dark:bg-gray-900;
+  }
+  
+  .dark p, .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6, .dark li, .dark span:not(.text-*) {
+    @apply text-slate-100;
+  }
+  
+  .dark .text-gray-600 { @apply text-slate-400; }
+  .dark .text-gray-500 { @apply text-slate-400; }
+  .dark .text-gray-400 { @apply text-slate-300; }
+  .dark .text-gray-700 { @apply text-slate-200; }
+}
+
+@layer components {
+  .pro-primary {
+    color: var(--primary);
+  }
+  .aurora-gradient {
+    background: var(--aurora);
+  }
+  /* ... rest unchanged */
+  .story-ring {
+    position: relative;
+  }
+  .story-ring::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    background: var(--story-ring);
+    border-radius: 50%;
+    z-index: -1;
+    padding: 3px;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+  .ring-gradient-story {
+    box-shadow: 0 0 0 3px var(--story-ring);
+  }
+  .brand-gradient {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .aurora-text {
+    background: var(--aurora);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .pro-glow {
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+  }
+  .pro-button {
+    @apply bg-gradient-to-r from-primary-600 to-accent-600 hover:from-accent-500 hover:to-secondary-500 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98];
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Legacy */
+.instagram-gradient {
+  @apply aurora-gradient;
+}
+.instagram-primary {
+  @apply text-gray-900 dark:text-gray-100;
+}
+
